@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي الأذكياء</title>
+<meta name="claude:search" content="لعبة أسئلة ومعلومات عامة بالعربي اسمها تحدي الأذكياء. عشرة أسئلة في كل جولة ومؤقت لكل سؤال، مع أربعة تصنيفات: علوم وجغرافيا وثقافة وتاريخ ورياضة وتقنية. فيها كومبو نقاط ومساعدات مثل حذف إجابتين وتخطي السؤال وزيادة الوقت. تصميم ملون بنفسجي يشبه ألعاب كويز الجوال.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1a3a;--mut:#6b6890;--line:#e3dffa;--p:#6c4cf1;--p2:#a45cff;--ok:#1fb673;--bad:#ef4b5b;--sun:#ffb629;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0c22;--card:#1a1740;--ink:#f0eeff;--mut:#a29fcc;--line:#2c2860;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0c22;--card:#1a1740;--ink:#f0eeff;--mut:#a29fcc;--line:#2c2860;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:14px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:1.15rem}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:26px;padding:26px 22px;text-align:center;margin-bottom:14px;box-shadow:0 14px 34px rgba(108,76,241,.35)}
+.hero h1{margin:4px 0;font-size:2.2rem;font-weight:800}.hero p{margin:6px 0 0;opacity:.92}
+.big{font-size:3.4rem;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:1.05rem;font-weight:800}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;font-weight:500}
+.cat em{display:block;font-style:normal;font-size:1.6rem}
+.cat[aria-pressed="true"]{border-color:var(--p);background:rgba(108,76,241,.12);font-weight:800}
+.btn{width:100%;border:0;border-radius:18px;padding:15px;font-weight:800;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 8px 20px rgba(108,76,241,.35)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.best{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 14px;margin-top:12px;font-weight:500}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:800}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:500;font-size:.92rem}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--sun));transition:width .1s linear}
+.bar.low i{background:var(--bad)}
+.q{font-size:1.3rem;font-weight:800;line-height:1.5;margin:6px 0 4px}
+.tag{color:var(--mut);font-size:.88rem}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{text-align:start;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 16px;font-weight:500;font-size:1.05rem;transition:transform .1s,background .2s,border-color .2s}
+.opt:active{transform:scale(.985)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:800}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shk .35s}
+.opt.dim{opacity:.25;pointer-events:none}
+@keyframes shk{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.life{display:flex;gap:8px}.life button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 4px;font-size:.9rem}
+.life button:disabled{opacity:.35}
+.fl{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-size:2.2rem;font-weight:800;color:var(--ok);pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+@keyframes up{to{transform:translate(-50%,-70px);opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 4px}.stat b{display:block;font-size:1.5rem}.stat span{font-size:.8rem;opacity:.9}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><b>🧠 تحدي الأذكياء</b><button class="ib" id="th" aria-label="تبديل الوضع">🌙</button></div>
+
+<section class="view on" id="home">
+ <div class="hero"><div class="big">🧠</div><h1>جاهز للتحدي؟</h1><p>أكثر من 150 سؤال ما تتكرر عليك قبل ما تخلصها. 10 أسئلة ٢15 ثانية لكل سؤال. كل ما كانت إجابتك أسرع وتتابعت صح، جمعت نقاط أكثر.</p><div class="best" id="bst">🏆 أفضل نتيجة: 0</div></div>
+ <div class="card"><h2>اختر التصنيف</h2><div class="cats" id="cats"></div></div>
+ <button class="btn" id="go">ابدأ التحدي</button>
+</section>
+
+<section class="view" id="game">
+ <div class="hud"><span class="pill" id="qn">1/10</span><span class="pill" id="stk">🔥 0</span><span class="pill" id="scr">⭐ 0</span></div>
+ <div class="bar" id="bar"><i id="bi"></i></div>
+ <div class="card"><div class="tag" id="tg"></div><div class="q" id="qt"></div></div>
+ <div class="opts" id="opts"></div>
+ <div class="life"><button id="l1">✂️ حذف إجابتين</button><button id="l2">⏭️ تخطي</button><button id="l3">⏱️ +8 ثواني</button></div>
+</section>
+
+<section class="view" id="res">
+ <div class="hero"><div class="big" id="re">🏆</div><h1 id="rt"></h1><p id="rs"></p>
+  <div class="stats"><div class="stat"><b id="rp">0</b><span>نقطة</span></div><div class="stat"><b id="rc">0</b><span>إجابة صحيحة</span></div><div class="stat"><b id="rk">0</b><span>أفضل كومبو</span></div></div>
+  <div class="best" id="rb"></div></div>
+ <button class="btn" id="again">العب مرة ثانية</button>
+ <button class="btn alt" id="menu">غيّر التصنيف</button>
+ <button class="btn alt" id="sh" hidden>شارك نتيجتك</button>
+</section>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CAT=["علوم","جغرافيا","ثقافة وتاريخ","رياضة وتقنية"],CI=["🔬","🌍","📚","⚽"];
+var Q=[
+["ما أكبر كوكب في المجموعة الشمسية؟","المشتري","زحل","نبتون","المريخ",0],
+["كم عدد عظام جسم الإنسان البالغ؟","206","180","250","312",0],
+["ما الغاز الذي تمتصه النباتات في عملية البناء الضوئي؟","ثاني أكسيد الكربون","الأكسجين","النيتروجين","الهيدروجين",0],
+["ما الرمز الكيميائي للذهب؟","Au","Ag","Fe","Go",0],
+["ما أسرع حيوان بري؟","الفهد","الأسد","الحصان","الغزال",0],
+["أي كوكب يُلقّب بالكوكب الأحمر؟","المريخ","الزهرة","عطارد","أورانوس",0],
+["ما أصغر وحدة بناء في جسم الكائن الحي؟","الخلية","النسيج","العضو","الجهاز",0],
+["كم يستغرق دوران الأرض حول الشمس دورة كاملة تقريباً؟","365 يوماً","30 يوماً","7 أيام","24 ساعة",0],
+["ما أكبر قارة في العالم من حيث المساحة؟","آسيا","إفريقيا","أوروبا","أمريكا الشمالية",1],
+["ما عاصمة اليابان؟","طوكيو","كيوتو","أوساكا","سيول",1],
+["ما أكبر محيط في العالم؟","المحيط الهادئ","المحيط الأطلنطي","المحيط الهندي","المحيط المتجمد الشمالي",1],
+["في أي قارة تقع البرازيل؟","أمريكا الجنوبية","إفريقيا","آسيا","أوروبا",1],
+["ما عاصمة أستراليا؟","كانبيرا","سيدني","ملبورن","بيرث",1],
+["ما أعلى قمة جبلية في العالم؟","إفرست","كيليمنجارو","مون بلان","الألب",1],
+["ما أصغر دولة في العالم من حيث المساحة؟","الفاتيكان","موناكو","مالطا","سان مارينو",1],
+["أي بحر يفصل بين شبه الجزيرة العربية وإفريقيا؟","البحر الأحمر","البحر المتوسط","بحر قزوين","البحر الأسود",1],
+["من رسم لوحة الموناليزا؟","ليوناردو دا فينشي","بيكاسو","فان جوخ","مايكل أنجلو",2],
+["كم عدد أركان الإسلام؟","5","4","6","7",2],
+["أي حضارة بنت الأهرامات في الجيزة؟","المصريون القدماء","الرومان","الإغريق","البابليون",2],
+["في أي عام انتهت الحرب العالمية الثانية؟","1945","1918","1939","1950",2],
+["من أول إنسان مشى على سطح القمر؟","نيل أرمسترونغ","يوري غاغارين","بَز ألدرين","جون غلين",2],
+["كم عدد ألوان قوس قزح؟","7","5","6","8",2],
+["في أي مدينة يقع برج إيفل؟","باريس","لندن","روما","برلين",2],
+["ما أكثر لغة ينطق بها الناس كلغة أم؟","الصينية (الماندرين)","الإنجليزية","الإسبانية","العربية",2],
+["كم عدد لاعبي فريق كرة القدم داخل الملعب؟","11","9","10","12",3],
+["أي دولة أقامت أول بطولة كأس عالم في 1930؟","الأوروغواي","البرازيل","إيطاليا","فرنسا",3],
+["كم مدة المباراة الرسمية في كرة القدم دون وقت إضافي؟","90 دقيقة","60 دقيقة","80 دقيقة","100 دقيقة",3],
+["أي شركة تصنع هاتف آيفون؟","أبل","سامسونج","جوجل","هواوي",3],
+["ماذا يعني الاختصار WWW؟","World Wide Web","World Web Window","Wide World Wire","Web Wide Works",3],
+["ما اللغة المستخدمة لبناء هيكل صفحات الويب؟","HTML","Python","SQL","C++",3],
+["كم عدد لاعبي فريق كرة السلة داخل الملعب؟","5","6","7","11",3],
+["كل كم سنة تقام دورة الألعاب الأولمبية الصيفية؟","4 سنوات","سنتين","3 سنوات","5 سنوات",3]];
+function A(k,l){l.forEach(function(r){r.push(k);Q.push(r)})}
+A(0,[
+["ما الكوكب الأقرب إلى الشمس؟","عطارد","الزهرة","الأرض","المريخ"],
+["ما أكبر عضو في جسم الإنسان؟","الجلد","الكبد","الرئتان","القلب"],
+["ما الغاز الذي نتنفسه لنعيش؟","الأكسجين","الهيدروجين","النيتروجين","الهيليوم"],
+["ما درجة غليان الماء النقي عند مستوى سطح البحر؟","100 درجة مئوية","90 درجة مئوية","120 درجة مئوية","80 درجة مئوية"],
+["ما أقرب نجم إلى الأرض؟","الشمس","سيريوس","الدبران","بيتلجوز"],
+["أي كوكب تشتهر حلقاته الواضحة؟","زحل","المشتري","المريخ","الأرض"],
+["ما المعدن الذي يكون سائلاً في درجة حرارة الغرفة؟","الزئبق","الحديد","النحاس","الألمنيوم"],
+["كم عدد أسنان الإنسان البالغ عادةً؟","32","28","36","30"],
+["ما الأداة المستخدمة لقياس درجة الحرارة؟","الترمومتر","البارومتر","الأميتر","الفولتميتر"],
+["ما أسرع حيوان في العالم عند الانقضاض؟","الصقر الشاهين","الفهد","النسر الذهبي","الغزال"],
+["ما أكبر حيوان على وجه الأرض؟","الحوت الأزرق","الفيل","الزرافة","القرش الأبيض"],
+["أي كوكب يحتوي على بقعة حمراء عملاقة؟","المشتري","زحل","المريخ","نبتون"],
+["أي فيتامين تنتجه بشرة الإنسان عند التعرض للشمس؟","فيتامين د","فيتامين ج","فيتامين أ","فيتامين ا9ن2"],
+["ما الصيغة الكيميائية للماء؟","H2O","CO2","O2","NaCl"],
+["كم عدد أرجل العنكبوت؟","8","6","10","4"],
+["كم عدد قلوب الأخطبوط؟","3","1","2","4"],
+["ما اسم المجرة التي تقع فيها الأرض؟","درب التبانة","أندروميدا","الدوامة","سومبريرو"],
+["ما الجزء الملوّن من العين؟","القزحية","القرنية","الشبكية","العدسة"],
+["ما اسم عملية تحوّل الماء السائل إلى بخار؟","التبخر","التكثف","التجمد","الذوبان"],
+["ما أكثر غاز وجوداً في الغلاف الجوي للأرض؟","النيتروجين","الأكسجين","ثاني أكسيد الكربون","الأرغون"],
+["ما العنصر الذي رمزه الكيميائي Fe؟","الحديد","الفضة","الفلور","الفرانسيوم"],
+["كم عدد كواكب المجموعة الشمسية؟","8","9","7","10"],
+["ما وحدة قياس القوة في النظام الدولي؟","النيوتن","الجول","الواط","الباسكال"],
+["ما أصلب مادة طبيعية معروفة؟","الألماس","الذهب","الحديد","الكوارتز"],
+["أي مكوّن في الدم ينقل الأكسجين؟","خلايا الدم الحمراء","الصفائح الدموية","خلايا الدم البيضاء","البلازما"],
+["من العالم الذي ارتبط اسمه بقانون الجاذبية وسقوط التفاحة؟","إسحاق نيوتن","ألبرت أينشتاين","غاليليو","داروين"],
+["أي كائن ينتج العسل؟","النحل","النمل","الدبابير","الفراشات"],
+["كم عدد الأقمار الطبيعية للأرض؟","واحد","اثنان","ثلاثة","لا يوجد"],
+["ما الثدييات الوحيدة القادرة على الطيران الحقيقي؟","الخفاش","السنجاب الطائر","الببغاء","النسر"],
+["ما العلم الذي يدرس النجوم والكواكب؟","علم الفلك","علم الأحياء","الجيولوجيا","علم النفس"],
+["ما المادة المسؤولة عن اللون الأخضر في النباتات؟","الكلوروفيل","الميلانين","الهيموغلوبين","الكاروتين"],
+["أي كوكب يدور على جنبه تقريباً؟","أورانوس","نبتون","زحل","الزهرة"]
+]);
+A(1,[
+["ما عاصمة كندا؟","أوتاوا","تورنتو","فانكوفر","مونتريال"],
+["ما عاصمة تركيا؟","أنقرة","إسطنبول","إزمير","أنطاليا"],
+["ما أكبر دولة في العالم مساحةً؟","روسيا","كندا","الصين","الولايات المتحدة"],
+["ما عاصمة البرازيل؟","برازيليا","ريو دي جانيرو","ساو باولو","سلفادور"],
+["ما أكبر صحراء حارة في العالم؟","الصحراء الكبرى","صحراء الربع الخالي","صحراء جوبي","كالهاري"],
+["في أي قارة تقع الصحراء الكبرى؟","إفريقيا","آسيا","أستراليا","أمريكا الجنوبية"],
+["ما أكبر جزيرة في العالم (دون احتساب القارات)؟","غرينلاند","مدغشقر","بورنيو","نيوزيلاندا"],
+["ما عاصمة مصر؟","القاهرة","الإسكندرية","الجيزة","أسوان"],
+["ما عاصمة المغرب؟","الرباط","الدار البيضاء","مراكش","فاس"],
+["ما أطول سلسلة جبال على اليابسة؟","جبال الأنديز","جبال الألب","جبال الهيمالايا","جبال روكي"],
+["أي دولة عاصمتها لشبونة؟","البرتغال","إسبانيا","إيطاليا","اليونان"],
+["ما عاصمة ألمانيا؟","برلين","ميونخ","هامبورغ","فرانكفورت"],
+["ما عاصمة الأرجنتين؟","بوينس آيرس","سانتياغو","ليما","مونتيفيديو"],
+["أي قناة تربط البحر المتوسط بالبحر الأحمر؟","قناة السويس","قناة بنما","قناة كيل","قناة كورنث"],
+["ما أعلى شلال في العالم؟","شلال أنجل","شلال نياجرا","شلال فيكتوريا","شلال إيغواسو"],
+["ما عاصمة كوريا الجنوبية؟","سيول","بوسان","بيونغ يانغ","طوكيو"],
+["ما عاصمة إسبانيا؟","مدريد","برشلونة","إشبيلية","فالنسيا"],
+["ما عاصمة دولة الإمارات العربية المتحدة؟","أبوظبي","دبي","الشارقة","العين"],
+["ما عاصمة سلطنة عمان؟","مسقط","صلالة","صحار","نزوى"],
+["ما عاصمة دولة قطر؟","الدوحة","الوكرة","الخور","الريان"],
+["ما عاصمة الأردن؟","عمّان","إربد","الزرقاء","العقبة"],
+["ما عاصمة تونس؟","تونس","صفاقس","سوسة","القيروان"],
+["ما أكبر دولة عربية مساحةً؟","الجزائر","السعودية","السودان","ليبيا"],
+["في أي قارة تقع أستراليا؟","أوقيانوسيا","آسيا","أمريكا الجنوبية","إفريقيا"],
+["ما أكبر نهر في أمريكا الجنوبية؟","الأمازون","الأورينوكو","البارانا","ريو غراندي"],
+["أي بحر يشتهر بأن شاطئه أخفض نقطة على اليابسة؟","البحر الميت","البحر الأحمر","بحر قزوين","بحر العرب"],
+["ما أصغر قارة في العالم مساحةً؟","أوقيانوسيا (أستراليا)","أوروبا","أنتاركتيكا","أمريكا الجنوبية"],
+["في أي دولة تقع مدينة البندقية؟","إيطاليا","فرنسا","اليونان","إسبانيا"],
+["أي دولة من هذه يمر بها خط الاستواء؟","الإكوادور","المكسيك","مصر","الهند"],
+["في أي دولة يقع جبل فوجي؟","اليابان","الصين","كوريا","تايلاند"],
+["ما عاصمة المملكة المتحدة؟","لندن","مانشستر","إدنبرة","ليفربول"],
+["ما أبرد قارة في العالم؟","أنتاركتيكا","أوروبا","آسيا","أمريكا الشمالية"]
+]);
+A(2,[
+["من مؤسس المملكة العربية السعودية الحديثة؟","الملك عبدالعزيز آل سعود","الملك فيصل","الملك سعود","الملك خالد"],
+["في أي عام أُعلن توحيد المملكة العربية السعودية باسمها الحالي؟","1932","1902","1945","1950"],
+["كم عدد سور القرآن الكريم؟","114","100","120","99"],
+["ما أول سورة في ترتيب المصحف؟","الفاتحة","البقرة","الإخلاص","الناس"],
+["ما أطول سورة في القرآن الكريم؟","البقرة","آل عمران","النساء","الكهف"],
+["في أي مدينة وُلد النبي محمد ﷺ؟","مكة المكرمة","المدينة المنورة","الطائف","القدس"],
+["كم عدد الصلوات المفروضة في اليوم والليلة؟","5","3","4","6"],
+["ما أول شهر في التقويم الهجري؟","محرم","رجب","رمضان","ربيع الأول"],
+["من هو أول الخلفاء الراشدين؟","أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب"],
+["من مخترع الهاتف المعروف تاريخياً؟","ألكساندر غراهام بيل","توماس إديسون","نيكولا تسلا","ماركوني"],
+["أي عالم مسلم يُلقّب بأبي الجبر؟","الخوارزمي","ابن سينا","ابن الهيثم","الرازي"],
+["أي عالم مسلم يُلقّب بأبي البصريات؟","ابن الهيثم","الكندي","البيروني","ابن رشد"],
+["من صاحب كتاب «القانون في الطب»؟","ابن سينا","الرازي","ابن النفيس","الزهراوي"],
+["ما اسم السفينة الشهيرة التي غرقت عام 1912؟","تيتانيك","لوسيتانيا","بسمارك","كوين ماري"],
+["من أول رئيس للولايات المتحدة الأمريكية؟","جورج واشنطن","أبراهام لينكولن","توماس جيفرسون","جون آدامز"],
+["في أي عام سقط جدار برلين؟","1989","1979","1991","1975"],
+["ما العملة المشتركة لمعظم دول الاتحاد الأوروبي؟","اليورو","الدولار","الجنيه","الفرنك"],
+["من كتب مسرحية «روميو وجولييت»؟","ويليام شكسبير","تشارلز ديكنز","مارك تواين","هوميرس"],
+["من مؤلف رواية «البؤساء»؟","فيكتور هوغو","ألكساندر دوما","تولستوي","دوستويفسكي"],
+["أي حضارة بنت مدينة البتراء؟","الأنباط","الرومان","الفينيقيون","الآشوريون"],
+["أي حضارة اخترعت الكتابة المسمارية؟","السومريون","الفراعنة","الإغريق","الفينيقيون"],
+["الرحّالة المشهور ابن بطوطة من أي بلد؟","المغرب","مصر","العراق","سوريا"],
+["ما المعلم الشهير في الهند الذي بُني ضريحاً؟","تاج محل","القلعة الحمراء","المعبد الذهبي","قطب منار"],
+["ما أكبر متحف فني في العالم من حيث المساحة، ويقع في باريس؟","اللوفر","أورسيه","بومبيدو","غيميه"],
+["الإسكندر الأكبر كان ملك أي مملكة؟","مقدونيا","روما","فارس","قرطاج"],
+["من رسم لوحة «ليلة النجوم»؟","فان جوخ","مونيه","دالي","بيكاسو"],
+["ما اسم أول قمر صناعي أُطلق إلى الفضاء؟","سبوتنيك 1","أبولو 11","فويجر","هابل"],
+["في أي عام بدأت الحرب العالمية الأولى؟","1914","1905","1939","1920"],
+["من صاحب نظرية النسبية؟","ألبرت أينشتاين","إسحاق نيوتن","ستيفن هوكينغ","نيلز بور"],
+["ما اللغة الرسمية في البرازيل؟","البرتغالية","الإسبانية","الإنجليزية","الفرنسية"],
+["ما الجائزة العالمية السنوية الأشهر التي تُمنح لصنّاع السلام؟","جائزة نوبل للسلام","الأوسكار","البوكر","الغرامي"],
+["كم عدد حروف الأبجدية العربية؟","28","26","30","32"]
+]);
+A(3,[
+["كم مرة فاز المنتخب البرازيلي بكأس العالم؟","5","4","3","6"],
+["من فاز بكأس العالم لكرة القدم في قطر 2022؟","الأرجنتين","فرنسا","البرازيل","كرواتيا"],
+["أي دولة استضافت كأس العالم 2022؟","قطر","روسيا","البرازيل","جنوب إفريقيا"],
+["كم عدد لاعبي فريق الكرة الطائرة داخل الملعب؟","6","5","7","8"],
+["في أي رياضة تُستخدم الريشة والمضرب؟","الريشة الطائرة","التنس","الإسكواش","البيسبول"],
+["ما لون البطاقة التي تعني الطرد في كرة القدم؟","الحمراء","الصفراء","الزرقاء","الخضراء"],
+["كم عدد حلقات شعار الألعاب الأولمبية؟","5","4","6","7"],
+["كم عدد لاعبي فريق الهوكي على الجليد داخل الملعب (مع الحارس)؟","6","5","7","11"],
+["كم طول سباق الماراثون تقريباً؟","42 كم","21 كم","30 كم","50 كم"],
+["في أي رياضة تُقام بطولة ويمبلدون؟","التنس","الكريكيت","الغولف","الركبي"],
+["أي شركة طوّرت نظام التشغيل أندرويد؟","جوجل","أبل","مايكروسوفت","نوكيا"],
+["ما محرك البحث الأشهر في العالم؟","جوجل","ياهو","بينغ","دك دك غو"],
+["ماذا يعني الاختصار USB؟","Universal Serial Bus","Unique System Box","United Serial Board","Universal Storage Base"],
+["ما اسم المنصة التي كان شعارها عصفوراً أزرقاً قبل تغيير اسمها؟","تويتر","فيسبوك","سناب شات","إنستغرام"],
+["ماذا يعني الاختصار AI في التقنية؟","الذكاء الاصطناعي","الإنترنت المتقدم","التحليل الآلي","الأتمتة الداخلية"],
+["ما لغة البرمجة التي تعمل داخل المتصفح لتحريك صفحات الويب؟","JavaScript","Java","C","Swift"],
+["كم عدد البتات في البايت الواحد؟","8","4","16","10"],
+["أي لعبة فيديو شهيرة صدرت عام 1972 وتشبه تنس الطاولة؟","بونغ","تتريس","ماريو","باك مان"],
+["أي شركة تصنع جهاز بلايستيشن؟","سوني","نينتندو","مايكروسوفت","سيغا"],
+["ما اسم السبّاك الشهير ذي الشارب في ألعاب نينتندو؟","ماريو","سونيك","لينك","باك مان"],
+["كم عدد قطع كل لاعب في بداية لعبة الشطرنج؟","16","12","20","32"],
+["في أي لعبة توجد قطعة الملك والوزير والحصان؟","الشطرنج","الداما","الطاولة","الدومينو"],
+["أي رياضة تُلعب بكرة برتقالية وسلّة معلّقة؟","كرة السلة","كرة اليد","الكرة الطائرة","البيسبول"],
+["ما الرياضة التقليدية اليابانية المعروفة بالمصارعين الضخام؟","السومو","الكاراتيه","الجودو","الكيندو"],
+["كم مجموعة (Set) كحد أقصى في مباراة تنس الرجال ببطولات الغراند سلام؟","5","3","7","4"],
+["ما لقب المنتخب السعودي لكرة القدم؟","الأخضر","الأزرق","الأحمر","الأبيض"],
+["في أي عام أُقيمت أول دورة ألعاب أولمبية حديثة؟","1896","1900","1924","1948"],
+["كم عدد لاعبي فريق كرة اليد داخل الملعب؟","7","6","11","9"],
+["ماذا يعني الاختصار GPS؟","Global Positioning System","General Power Supply","Global Phone Service","Graphic Processing System"],
+["ما أداة التخزين الدائم للبيانات في الكمبيوتر؟","القرص الصلب","الذاكرة العشوائية","المعالج","كرت الشاشة"],
+["ما الرياضة التي تُلعب بالعصا والكرة الصغيرة في حفر على العشب؟","الغولف","البولو","الكريكيت","الهوكي"],
+["كم نقطة يحسبها الهدف من خلف القوس في كرة السلة؟","3 نقاط","نقطتان","4 نقاط","نقطة واحدة"]
+]);
+var sel=-1,qs=[],i=0,score=0,ok=0,streak=0,mxs=0,tl=15,tmax=15,tm=null,locked=true,used={},cur=null,best=0,mute=false,ac=null;
+try{best=+localStorage.getItem("trv-best")||0}catch(e){}
+function sh(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function view(v){["home","game","res"].forEach(function(x){$(x).classList.toggle("on",x===v)});scrollTo(0,0)}
+function bstTxt(){$("bst").textContent="🏆 أفضل نتيجة: "+best}bstTxt();
+function beep(f,d,ty,v,dl){if(mute||!ac)return;try{var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(dl||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+var cats=$("cats");
+["كل التصنيفات"].concat(CAT).forEach(function(n,k){var b=document.createElement("button");b.className="cat";b.innerHTML="<em>"+(k?CI[k-1]:"🎲")+"</em>"+n;b.dataset.k=k-1;b.setAttribute("aria-pressed",k===0);cats.appendChild(b)});
+cats.onclick=function(e){var b=e.target.closest(".cat");if(!b)return;sel=+b.dataset.k;[].forEach.call(cats.children,function(c){c.setAttribute("aria-pressed",c===b)})};
+function start(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+ var sn=[];try{sn=JSON.parse(localStorage.getItem("trv-seen")||"[]")}catch(e){}
+ var pool=[];Q.forEach(function(q,id){if(sel<0||q[5]===sel)pool.push(id)});
+ var fresh=pool.filter(function(id){return sn.indexOf(id)<0});
+ if(fresh.length<10){sn=sn.filter(function(id){return pool.indexOf(id)<0});fresh=pool.slice()}
+ var pick=sh(fresh).slice(0,10);sn=sn.concat(pick);try{localStorage.setItem("trv-seen",JSON.stringify(sn))}catch(e){}
+ qs=pick.map(function(id){var q=Q[id],o=sh([q[1],q[2],q[3],q[4]]);return{q:q[0],o:o,c:o.indexOf(q[1]),k:q[5]}});
+ i=0;score=0;ok=0;streak=0;mxs=0;used={};view("game");next()
+}
+function hud(){$("qn").textContent=(i+1)+"/"+qs.length;$("stk").textContent="🔥 "+streak;$("scr").textContent="⭐ "+score}
+function next(){
+ if(i>=qs.length){end();return}
+ cur=qs[i];locked=false;tl=15;tmax=15;hud();
+ $("tg").textContent=CI[cur.k]+" "+CAT[cur.k];$("qt").textContent=cur.q;
+ $("opts").innerHTML=cur.o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join("");
+ $("l1").disabled=!!used.a;$("l2").disabled=!!used.b;$("l3").disabled=!!used.c;
+ clearInterval(tm);tm=setInterval(function(){tl-=.1;$("bi").style.width=Math.max(0,tl/tmax*100)+"%";$("bar").classList.toggle("low",tl<5);if(tl<=0)answer(-1)},100);$("bi").style.width="100%";$("bar").classList.remove("low")
+}
+function answer(k){
+ if(locked)return;locked=true;clearInterval(tm);
+ var bs=$("opts").children;bs[cur.c].classList.add("ok");
+ if(k===cur.c){var p=100+Math.round(Math.max(0,tl)/tmax*50)+Math.min(streak*10,50);score+=p;ok++;streak++;mxs=Math.max(mxs,streak);
+  var f=document.createElement("div");f.className="fl";f.textContent="+"+p;document.body.appendChild(f);setTimeout(function(){f.remove()},1000);
+  beep(523,.12,"sine",.09);beep(784,.18,"sine",.09,.1);burst(16)}
+ else{if(k>=0)bs[k].classList.add("bad");streak=0;beep(150,.3,"sawtooth",.08);if(navigator.vibrate)navigator.vibrate(90)}
+ hud();setTimeout(function(){i++;next()},1150)
+}
+$("opts").onclick=function(e){var b=e.target.closest(".opt");if(b)answer(+b.dataset.k)};
+$("l1").onclick=function(){if(locked||used.a)return;used.a=1;$("l1").disabled=true;var w=[];cur.o.forEach(function(_,k){if(k!==cur.c)w.push(k)});sh(w).slice(0,2).forEach(function(k){$("opts").children[k].classList.add("dim")})};
+$("l2").onclick=function(){if(locked||used.b)return;used.b=1;locked=true;clearInterval(tm);i++;next()};
+$("l3").onclick=function(){if(locked||used.c)return;used.c=1;$("l3").disabled=true;tl+=8;tmax=Math.max(tmax,tl)};
+function end(){
+ var r=ok/qs.length,nb=score>best;if(nb){best=score;try{localStorage.setItem("trv-best",best)}catch(e){}bstTxt()}
+ var R=r>=1?["👑","أسطورة"]:r>=.8?["🧠","عبقري"]:r>=.5?["💡","ذكي"]:r>=.3?["🙂","جيد"]:["🌱","مبتدئ"];
+ $("re").textContent=R[0];$("rt").textContent=R[1];$("rs").textContent=ok+" من "+qs.length+" إجابات صحيحة";
+ $("rp").textContent=score;$("rc").textContent=ok;$("rk").textContent=mxs;$("rb").textContent=nb&&score>0?"🎉 رقم قياسي جديد!":"🏆 أفضل نتيجة: "+best;
+ $("sh").hidden=!navigator.share;view("res");if(r>=.5){burst(70);setTimeout(function(){burst(50)},300)}
+}
+$("go").onclick=start;$("again").onclick=start;$("menu").onclick=function(){view("home")};
+$("sh").onclick=function(){navigator.share({text:"جبت "+score+" نقطة في تحدي الأذكياء 🧠 تقدر تغلبني؟",url:location.href}).catch(function(){})};
+var fx=$("fx"),c=fx.getContext("2d"),ps=[],run=false;
+function burst(n){var w=fx.width=innerWidth,h=fx.height=innerHeight;for(var k=0;k<n;k++)ps.push({x:w/2+(Math.random()-.5)*60,y:h*.4,vx:(Math.random()-.5)*9,vy:-Math.random()*9-2,r:Math.random()*5+3,l:1.6,c:["#6c4cf1","#a45cff","#ffb629","#1fb673","#ff6b8b"][k%5]});if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){c.clearRect(0,0,fx.width,fx.height);ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l-=.016;c.globalAlpha=Math.max(0,Math.min(1,p.l));c.fillStyle=p.c;c.fillRect(p.x,p.y,p.r,p.r*.6)});c.globalAlpha=1;ps=ps.filter(function(p){return p.l>0});if(ps.length)requestAnimationFrame(tick);else{run=false;c.clearRect(0,0,fx.width,fx.height)}}
+var th=null;try{th=localStorage.getItem("trv-theme")}catch(e){}
+function setTh(t){document.documentElement.setAttribute("data-theme",t);$("th").textContent=t==="dark"?"☀️":"🌙"}
+setTh(th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("th").onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";setTh(t);try{localStorage.setItem("trv-theme",t)}catch(e){}};
+})();
+</script>
+</body>
+</html>
